@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Apex Drift v3 — Championship Season</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #050814;
+    color: #e8ecff;
+    font-family: monospace, sans-serif;
+  }
+  #wrap {
+    width: 1024px;
+    margin: 0 auto;
+    padding-top: 8px;
+  }
+  canvas {
+    display: block;
+    width: 1024px;
+    height: 640px;
+    background: #0a0f24;
+    border: 1px solid #223055;
+  }
+  #status {
+    margin: 8px 0 0;
+    font-size: 13px;
+    color: #9fb4d8;
+  }
+  #touch {
+    display: none;
+    margin-top: 8px;
+    user-select: none;
+  }
+  #touch button {
+    font-family: monospace, sans-serif;
+    font-size: 18px;
+    padding: 10px 16px;
+    margin: 2px;
+    background: #131c3a;
+    color: #fff;
+    border: 1px solid #22e6ff;
+  }
+  @media (pointer: coarse) {
+    #touch { display: block; }
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1024" height="640"></canvas>
+  <p id="status">Loading…</p>
+  <div id="touch">
+    <button data-k="left">◀</button>
+    <button data-k="up">▲</button>
+    <button data-k="down">▼</button>
+    <button data-k="right">▶</button>
+    <button data-k="boost">BOOST</button>
+  </div>
+</div>
+<script type="module" src="./src/boot.js"></script>
+<script>
+  // Touch buttons feed the same input state as the keyboard. This inline
+  // script only wires DOM buttons to the shared touch object the input
+  // module reads; it holds no game logic.
+  (function () {
+    var box = document.getElementById('touch');
+    if (!box) return;
+    box.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest('button[data-k]');
+      if (!b) return;
+      var ev = new CustomEvent('apex-touch', { detail: { key: b.dataset.k, down: true } });
+      window.dispatchEvent(ev);
+    });
+    box.addEventListener('pointerup', function (e) {
+      var b = e.target.closest('button[data-k]');
+      if (!b) return;
+      var ev = new CustomEvent('apex-touch', { detail: { key: b.dataset.k, down: false } });
+      window.dispatchEvent(ev);
+    });
+  }());
+</script>
+</body>
+</html>

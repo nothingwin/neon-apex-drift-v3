@@ -1,0 +1,28 @@
+// NEON APEX DRIFT v3 — content/feats.js
+// Sixteen feats (achievements). Each has an id, a name, a description and a
+// `when` tag the race module uses to decide when to test it: 'race' runs
+// live during a race, 'result' runs once at the finish, 'career' runs on
+// vault totals. The check functions live in sim/feats.js.
+
+export const FEATS = [
+  { id: 'first-win', name: 'FIRST WIN', desc: 'Win any race.', when: 'result' },
+  { id: 'hat-trick', name: 'HAT TRICK', desc: 'Win 3 races in one championship.', when: 'career' },
+  { id: 'drift-king', name: 'DRIFT KING', desc: 'Score 5,000 drift points in one race.', when: 'race' },
+  { id: 'speed-demon', name: 'SPEED DEMON', desc: 'Touch 700 px/s on track.', when: 'race' },
+  { id: 'last-to-first', name: 'LAST TO FIRST', desc: 'Win after starting P8 on the grid.', when: 'result' },
+  { id: 'clean-sheet', name: 'CLEAN SHEET', desc: 'Win a race without touching a wall.', when: 'result' },
+  { id: 'rain-master', name: 'RAIN MASTER', desc: 'Win on Harbor Serpent in the rain.', when: 'result' },
+  { id: 'triple-crown', name: 'TRIPLE CROWN', desc: 'Win all 3 rounds of a championship.', when: 'career' },
+  { id: 'nitro-junkie', name: 'NITRO JUNKIE', desc: 'Spend boost 10 times in one race.', when: 'race' },
+  { id: 'overtake-artist', name: 'OVERTAKE ARTIST', desc: 'Make 10 overtakes in one race.', when: 'race' },
+  { id: 'golden-lap', name: 'GOLDEN LAP', desc: 'Beat the circuit par lap time.', when: 'result' },
+  { id: 'champion', name: 'CHAMPION', desc: 'Win a championship.', when: 'career' },
+  { id: 'perfect-start', name: 'PERFECT START', desc: 'Gain 3 places in the first 10 seconds.', when: 'race' },
+  { id: 'combo-8', name: 'COMBO x8', desc: 'Reach a x8 score combo.', when: 'race' },
+  { id: 'photo-finish', name: 'PHOTO FINISH', desc: 'Win by less than 0.5 seconds.', when: 'result' },
+  { id: 'podium-streak', name: 'PODIUM STREAK', desc: 'Finish on the podium 5 times in your career.', when: 'career' },
+];
+
+export function featById(id) {
+  return FEATS.find((f) => f.id === id);
+}
